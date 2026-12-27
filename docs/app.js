@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id)
 const weapon=$('weapon'), grid=$('grid'), query=$('query')
-const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v1/':'../packs/'
+const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v2/':'../packs/'
 const url=p=>base+p.id+'.zip'
-const defaults={id:'field_tested_default',title:'Field Tested (Default)',group:'Original',size:16.7}
+const defaults={id:'field_tested_default',title:'Field Tested (Default)',group:'Original',size:defaultMB}
 const photo=id=>'img/'+(id===defaults.id?'original':id)+'/'+weapon.value+'.webp'
 const wide=()=>/rpg|tfgl|nailgun|flame|12gauge|kar98k/.test(weapon.value)?'wide':''
 for(const [key,label] of Object.entries(weapons))weapon.add(new Option(label,key))
@@ -104,3 +104,5 @@ weapon.onchange=render
 query.oninput=()=>{render();if(query.value.trim()&&current===defaults&&visible[1])show(visible[1])}
 compare()
 render()
+
+$('equipment').onclick=()=>$('gear').showModal()
