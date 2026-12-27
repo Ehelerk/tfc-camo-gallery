@@ -2,11 +2,11 @@ const $=id=>document.getElementById(id)
 const weapon=$('weapon'), grid=$('grid'), query=$('query')
 const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v1/':'../packs/'
 const url=p=>base+p.id+'.zip'
-$('defaults').href=base+'field_tested_default.zip'
-const photo=id=>'img/'+id+'/'+weapon.value+'.webp'
+const defaults={id:'field_tested_default',title:'Field Tested (Default)',group:'Original',size:16.7}
+const photo=id=>'img/'+(id===defaults.id?'original':id)+'/'+weapon.value+'.webp'
 const wide=()=>/rpg|tfgl|nailgun|flame|12gauge|kar98k/.test(weapon.value)?'wide':''
 for(const [key,label] of Object.entries(weapons))weapon.add(new Option(label,key))
-let group='All', current=packs.find(p=>p.id==='black_weave'), visible=packs
+let group='All', current=defaults, visible=packs
 const picks=['black_weave','gold_tiger','nebula','alpine','etching','foxtrail','magma','woodland_skulls','dark_matter_bo6_glow','digital_arctic','damascus_primary','harmonic_breach_thumb','zircon_scale_l1','pearl_relief']
 packs.sort((a,b)=>(picks.indexOf(a.id)+1||100)-(picks.indexOf(b.id)+1||100))
 let mode='reskin'
@@ -16,7 +16,8 @@ let cut=50
 function changeView(next){
  mode=next
  for(const button of modes)button.setAttribute('aria-pressed',button.dataset.mode===mode)
- const comparing=mode==='compare'
+ document.querySelector('.modes').hidden=current===defaults
+ const comparing=current!==defaults&&mode==='compare'
  stage.classList.toggle('wipe',comparing)
  stage.classList.toggle('portrait',!wide())
  $('before').hidden=split.hidden=$('legend').hidden=!comparing
@@ -46,7 +47,7 @@ function drag(e){
  compare(100*(e.clientX-box.left)/box.width)
 }
 stage.onpointerdown=e=>{
- if(mode!=='compare'||!e.isPrimary||e.button!==0)return
+ if(current===defaults||mode!=='compare'||!e.isPrimary||e.button!==0)return
  stage.setPointerCapture(e.pointerId)
  split.focus({preventScroll:true})
  drag(e)
@@ -55,7 +56,8 @@ stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)}
 function show(p){
  current=p
  $('title').textContent=p.title
- $('type').textContent='// '+p.group+'  /  All metal'
+ $('download').firstChild.textContent=p===defaults?'↓ Download defaults ':'↓ Download reskin '
+ $('type').textContent=p===defaults?'// Original models':'// '+p.group+'  /  All metal'
  $('model').textContent=weapons[weapon.value]
  $('download').href=url(p)
  $('size').textContent=p.size+' MB'
@@ -66,8 +68,11 @@ function show(p){
 }
 function render(){
  visible=packs.filter(p=>(group==='All'||p.group===group)&&p.title.toLowerCase().includes(query.value.trim().toLowerCase()))
- $('total').textContent=visible.length+' finishes'
- $('empty').hidden=!!visible.length
+ const term=query.value.trim().toLowerCase()
+ $('empty').hidden=visible.length>0||defaults.title.toLowerCase().includes(term)
+ visible.unshift(defaults)
+ $('total').textContent=visible.length+(visible.length===1?' pack':' packs')
+ $('prev').disabled=$('next').disabled=visible.length===1
  for(const btn of $('filters').children)btn.setAttribute('aria-pressed',btn.textContent===group)
  grid.replaceChildren()
  for(const p of visible){
@@ -75,10 +80,10 @@ function render(){
   card.className='card'
   card.dataset.id=p.id
   card.innerHTML='<button class="photo" aria-label="Inspect '+p.title+'"><img class="'+wide()+'" loading="lazy" src="'+photo(p.id)+'" alt="'+p.title+'"></button><div class="caption"><div><h3>'+p.title+'</h3><small>'+p.group+' / '+p.size+' MB</small></div><a download href="'+url(p)+'" aria-label="Download '+p.title+'">â†“</a></div>'
-  card.firstChild.onclick=()=>{if(mode!=='compare')mode='reskin';show(p);document.querySelector('[data-mode][aria-pressed=true]').focus({preventScroll:true});$('inspect').scrollIntoView()}
+  card.firstChild.onclick=()=>{if(mode!=='compare')mode='reskin';show(p);(p===defaults?$('download'):document.querySelector('[data-mode][aria-pressed=true]')).focus({preventScroll:true});$('inspect').scrollIntoView()}
   grid.append(card)
  }
- show(visible.length&&!visible.includes(current)?visible[0]:current)
+ show(visible.includes(current)?current:visible[1]||defaults)
 }
 for(const label of ['All',...new Set(packs.map(p=>p.group))]){
  const b=document.createElement('button')
@@ -95,6 +100,7 @@ $('prev').onclick=()=>step(-1)
 $('guide').onclick=()=>$('help').showModal()
 $('reset').onclick=()=>{group='All';query.value='';render()}
 
-weapon.onchange=query.oninput=render
+weapon.onchange=render
+query.oninput=()=>{render();if(query.value.trim()&&current===defaults&&visible[1])show(visible[1])}
 compare()
 render()
