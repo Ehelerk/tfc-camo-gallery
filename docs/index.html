@@ -26,9 +26,13 @@
 .handle:focus-visible:after{outline:3px solid white}
 #legend{display:flex;background:#1b1e20}
 #legend span{flex:1;text-align:center;padding:10px 2px;font-size:13px;color:#eee}
+#defaults{display:block;width:fit-content;color:var(--a);font-weight:bold;font-size:15px;padding:10px 0;margin:0 0 15px}
+#defaults:hover{text-decoration:underline}
+.info .dl{margin-bottom:3px}
+.info:has(#defaults) .controls{display:flex;margin-left:0}
 </style></head><body>
 <header><nav><div class="brand"><svg viewBox="0 0 52 32" aria-hidden="true"><path d="M10 1H31L28 8H16L14 13H25L22 20H12L8 31H0ZM34 1H52L49 8H43L35 31H26L34 8H31Z"/></svg>FIELD TESTED<small>Team Fortress Classic</small></div><button id="guide">Installation guide</button></nav></header>
-<main><section class="hero" id="inspect"><div class="info"><span class="tag" id="type"></span><h1 id="title"></h1><p class="meta" id="model"></p><p class="meta">14 models &nbsp; / &nbsp; 16 views</p><a class="dl" id="download" download>↓ Download pack <span id="size"></span></a><div class="controls"><button id="prev" aria-label="Previous finish">←</button><button id="next" aria-label="Next finish">→</button><small id="position"></small></div></div>
+<main><section class="hero" id="inspect"><div class="info"><span class="tag" id="type"></span><h1 id="title"></h1><p class="meta" id="model"></p><p class="meta">14 models &nbsp; / &nbsp; 16 views</p><a class="dl" id="download" download>↓ Download reskin <span id="size"></span></a><a id="defaults" download href="../packs/field_tested_default.zip">↓ Download Field Tested Defaults</a><div class="controls"><button id="prev" aria-label="Previous finish">←</button><button id="next" aria-label="Next finish">→</button><small id="position"></small></div></div>
 <div class="viewer"><div class="modes" role="group" aria-label="Model view"><button data-mode="original">Field Tested Default</button><button data-mode="reskin">Reskin</button><button data-mode="compare">↔ Compare</button></div><div id="stage" class="stage">
 <img id="after" alt=""><img id="before" hidden alt="">
 <div class="handle" id="split" role="slider" tabindex="0" aria-label="Field Tested Default and Reskin" aria-valuemin="0" aria-valuemax="100" hidden></div>

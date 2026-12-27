@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id)
 const weapon=$('weapon'), grid=$('grid'), query=$('query')
 const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v1/':'../packs/'
 const url=p=>base+p.id+'.zip'
+$('defaults').href=base+'field_tested_default.zip'
 const photo=id=>'img/'+id+'/'+weapon.value+'.webp'
 const wide=()=>/rpg|tfgl|nailgun|flame|12gauge|kar98k/.test(weapon.value)?'wide':''
 for(const [key,label] of Object.entries(weapons))weapon.add(new Option(label,key))
