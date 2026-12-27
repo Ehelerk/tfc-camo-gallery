@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Tested — TFC camo gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111315;color:#f3f1ea;font:16px Arial,sans-serif;--a:#ffa237;--line:#383b3e;--dim:#b7babd;color-scheme:dark}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer}a{text-decoration:none}button,select,input,.dl{border:1px solid var(--line);border-radius:4px;background:#202326;padding:11px 15px}button:hover,a:hover,select:hover{border-color:var(--a);color:var(--a)}:focus-visible{outline:3px solid #ffc078;outline-offset:3px}main,nav,footer{width:min(1260px,92%);margin:auto}header{border-bottom:1px solid var(--line)}nav,.row,footer,.bar,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{justify-content:space-between;padding:18px 0}.brand{font:italic 900 23px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:12px}.brand svg{width:44px;fill:var(--a)}small,.tag,label,.meta,footer{font: bold 12px Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}.tag{color:var(--a)}.brand small{border-left:1px solid var(--line);padding:5px 15px;margin-left:5px}nav button{font-size:14px}main{padding:30px 0}.hero{display:grid;grid-template-columns:37% 63%;border:1px solid #414448;border-radius:7px;overflow:hidden;background:repeating-linear-gradient(125deg,#ffffff03 0 1px,transparent 1px 7px),#1a1d20}.info{padding:clamp(24px,3vw,48px);align-self:center}h1,h2,h3,p{margin:0}h1{font:normal clamp(42px,5vw,77px)/1 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.3px;margin:20px 0 15px;overflow-wrap:anywhere}.meta{line-height:1.7}.dl{background:var(--a);color:#171819;border-color:var(--a);display:inline-flex;gap:16px;align-items:center;font-weight:bold;margin:28px 0 20px}.dl:hover{color:black;background:#ffbc69}.dl span{font:13px Consolas,monospace}.controls button{padding:6px 13px;font-size:20px}.stage{position:relative;isolation:isolate;background:radial-gradient(#77766b,#4c4d43);min-height:370px;aspect-ratio:1.72;width:100%;align-self:center;overflow:hidden}.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.stage img.wide,.photo img.wide{object-fit:cover}.bar{justify-content:space-between;margin:38px 0 18px}h2{font-size:28px;letter-spacing:-1px}#total{font:15px Consolas;color:var(--a)}#query{width:190px}#filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}#filters button{border-radius:20px;padding:8px 16px;font-size:14px}button[aria-pressed=true]{background:#392b1e;border-color:var(--a);color:var(--a)}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px}.card{background:#1b1e20;border:1px solid var(--line);border-radius:5px;overflow:hidden;position:relative}.card:hover,.card.active{border-color:var(--a)}.photo{display:block;width:100%;padding:0;border:0;text-align:left;background:radial-gradient(#77766b,#4c4d43);border-radius:0}.photo img{width:100%;display:block;aspect-ratio:1.72;object-fit:contain}.caption{padding:17px;display:flex;align-items:center;justify-content:space-between}.caption h3{font-size:18px;margin-bottom:5px}.caption a{border:1px solid #454849;padding:8px 12px;font-size:20px;border-radius:4px}.caption a:hover{border-color:var(--a)}footer{border-top:1px solid var(--line);line-height:1.6}dialog{background:#1e2124;border:1px solid #52565a;border-radius:7px;max-width:min(520px,92vw);padding:28px;line-height:1.6}dialog::backdrop{background:#000b}li{margin:15px 0}code{color:var(--a)}#empty{padding:20px 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stage{grid-row:1;min-height:0}.info{padding:20px}.info h1{margin:10px 0}.dl{margin:16px 0}.brand small{display:none}.controls{display:inline-flex;margin-left:10px}.controls small{display:none}.row{gap:7px}.bar .row{width:100%}#query,select{flex:1;min-width:0;width:100%}label{width:100%}}
+@media(max-width:520px){.brand{font-size:18px;gap:6px}.brand svg{width:32px}nav button{padding:8px}.controls{display:flex;margin:0}.controls small{display:inline}main{padding-top:16px}.bar{margin-top:26px}.stage b{bottom:6px;font-size:10px}.info h1{font-size:37px}}
+
+.viewer{min-width:0;background:#141618;align-self:center}
+.modes{display:grid;grid-template-columns:1.55fr .88fr 1fr;gap:3px;padding:6px}
+.modes button{font-size:14px;padding:12px 5px;font-weight:bold}
+@media(max-width:900px){.viewer{grid-row:1}}
+@media(max-width:570px){.modes button{font-size:12px;padding:12px 2px}}
+[hidden]{display:none!important}
+#originals{display:block;text-align:center;font-size:14px;padding:12px;color:var(--a)}
+#originals:hover{text-decoration:underline}
+#stage img{pointer-events:none;user-select:none}
+#stage{touch-action:pan-y}
+#stage.wipe{cursor:ew-resize}
+#stage.wipe img{background:radial-gradient(#77766b,#4c4d43)}
+#stage.wipe.portrait{aspect-ratio:1;max-width:480px;margin:auto;min-height:0}
+
+.handle{position:absolute;top:0;bottom:0;width:42px;transform:translateX(-50%);background:transparent;border:0;padding:0;touch-action:none;cursor:ew-resize}
+.handle:before{content:'';position:absolute;inset:0 auto 0 50%;width:2px;background:var(--a);box-shadow:0 0 4px #111}
+.handle:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--a);color:#111;font:bold 21px Arial;border-radius:50%;width:34px;line-height:34px}
+.handle:focus-visible:after{outline:3px solid white}
+#legend{display:flex;background:#1b1e20}
+#legend span{flex:1;text-align:center;padding:10px 2px;font-size:13px;color:#eee}
+</style></head><body>
+<header><nav><div class="brand"><svg viewBox="0 0 52 32" aria-hidden="true"><path d="M10 1H31L28 8H16L14 13H25L22 20H12L8 31H0ZM34 1H52L49 8H43L35 31H26L34 8H31Z"/></svg>FIELD TESTED<small>Team Fortress Classic</small></div><button id="guide">Installation guide</button></nav></header>
+<main><section class="hero" id="inspect"><div class="info"><span class="tag" id="type"></span><h1 id="title"></h1><p class="meta" id="model"></p><p class="meta">14 models &nbsp; / &nbsp; 16 views</p><a class="dl" id="download" download>↓ Download pack <span id="size"></span></a><div class="controls"><button id="prev" aria-label="Previous finish">←</button><button id="next" aria-label="Next finish">→</button><small id="position"></small></div></div>
+<div class="viewer"><div class="modes" role="group" aria-label="Model view"><button data-mode="original">Field Tested Default</button><button data-mode="reskin">Reskin</button><button data-mode="compare">↔ Compare</button></div><div id="stage" class="stage">
+<img id="after" alt=""><img id="before" hidden alt="">
+<div class="handle" id="split" role="slider" tabindex="0" aria-label="Field Tested Default and Reskin" aria-valuemin="0" aria-valuemax="100" hidden></div>
+</div><div id="legend" hidden><span>Field Tested Default</span><span>Reskin</span></div>
+<a href="originals.html" id="originals" target="_blank" rel="noopener">View original TFC weapons ↗</a></div></section>
+<section class="bar"><h2>Camo gallery &nbsp;<span id="total"></span></h2><div class="row"><label for="weapon">Weapon</label><select id="weapon"></select><input type="search" id="query" aria-label="Search finishes" placeholder="Search finishes"></div></section>
+<div id="filters"></div><div id="grid"></div><p hidden id="empty">No matching finishes. <button id="reset">Clear filters</button></p></main>
+<footer><span>Field Tested / by Errorist</span>Free fan project · Not affiliated with or endorsed by Valve</footer>
+<dialog id="help"><h2>Install a pack</h2><ol><li>Close Team Fortress Classic and unzip one pack. Each finish uses the same 14 filenames.</li><li>In Steam, browse Half-Life’s local files. Back up your existing <code>tfc/models</code> folder.</li><li>Copy the extracted <code>.mdl</code> files from <code>tfc/models</code> into <code>Half-Life/tfc/models</code>. Keep other files in place.</li><li>Restart TFC. To undo, remove the 14 installed files and restore the backup.</li></ol><form method="dialog"><button>Close</button></form></dialog>
+<script src="catalog.js"></script><script src="app.js"></script></body></html>

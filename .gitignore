@@ -1,0 +1,6 @@
+/packs/
+/*.png
+__pycache__/
+
+/withheld/
+*.log
