@@ -79,7 +79,7 @@ function render(){
   const card=document.createElement('article')
   card.className='card'
   card.dataset.id=p.id
-  card.innerHTML='<button class="photo" aria-label="Inspect '+p.title+'"><img class="'+wide()+'" loading="lazy" src="'+photo(p.id)+'" alt="'+p.title+'"></button><div class="caption"><div><h3>'+p.title+'</h3><small>'+p.group+' / '+p.size+' MB</small></div><a download href="'+url(p)+'" aria-label="Download '+p.title+'">â†“</a></div>'
+  card.innerHTML='<button class="photo" aria-label="Inspect '+p.title+'"><img class="'+wide()+'" loading="lazy" src="'+photo(p.id)+'" alt="'+p.title+'"></button><div class="caption"><div><h3>'+p.title+'</h3><small>'+p.group+' / '+p.size+' MB</small></div><a download href="'+url(p)+'" aria-label="Download '+p.title+'" title="Download '+p.title+'">&#8595;</a></div>'
   card.firstChild.onclick=()=>{if(mode!=='compare')mode='reskin';show(p);(p===defaults?$('download'):document.querySelector('[data-mode][aria-pressed=true]')).focus({preventScroll:true});$('inspect').scrollIntoView()}
   grid.append(card)
  }
