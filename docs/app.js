@@ -7,7 +7,7 @@ const photo=id=>'img/'+(id===defaults.id?'original':id)+'/'+weapon.value+'.webp'
 const wide=()=>/rpg|tfgl|nailgun|flame|12gauge|kar98k/.test(weapon.value)?'wide':''
 for(const [key,label] of Object.entries(weapons))weapon.add(new Option(label,key))
 let group='All', current=defaults, visible=packs
-const picks=['black_weave','gold_tiger','nebula','alpine','etching','foxtrail','magma','woodland_skulls','dark_matter_bo6_glow','digital_arctic','damascus_primary','harmonic_breach_thumb','zircon_scale_l1','pearl_relief']
+const picks=['overdrive','afterhours','black_weave','gold_tiger','nebula','alpine','etching','foxtrail','magma','woodland_skulls','dark_matter_bo6_glow','digital_arctic','damascus_primary','harmonic_breach_thumb','zircon_scale_l1','pearl_relief']
 packs.sort((a,b)=>(picks.indexOf(a.id)+1||100)-(picks.indexOf(b.id)+1||100))
 let mode='reskin'
 const modes=document.querySelectorAll('[data-mode]')

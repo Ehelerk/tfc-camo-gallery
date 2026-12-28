@@ -2,7 +2,7 @@
 
 Team Fortress Classic weapon camo by Errorist.
 
-Browse 89 finishes across 17 first-person views. Select a weapon, pick a finish, and use Compare to slide between Field Tested Default and the reskin. The original TFC weapons have a separate reference page.
+Browse 91 finishes across 17 first-person views. Select a weapon, pick a finish, and use Compare to slide between Field Tested Default and the reskin. The original TFC weapons have a separate reference page.
 
 Download Field Tested Defaults to restore the 17 unpainted Field Tested models. This is separate from the original TFC reference gallery.
 
