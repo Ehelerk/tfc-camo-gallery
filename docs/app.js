@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
 const weapon=$('weapon'), grid=$('grid'), query=$('query')
-const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v3/':'../packs/'
+const base=location.hostname.endsWith('.github.io')?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/releases/download/packs-v4/':'../packs/'
 const url=p=>base+p.id+'.zip'
 const defaults={id:'field_tested_default',title:'Field Tested (Default)',group:'Original',size:defaultMB}
 const photo=id=>'img/'+(id===defaults.id?'original':id)+'/'+weapon.value+'.webp'
